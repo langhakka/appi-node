@@ -1,0 +1,19 @@
+name: Build and push to appi.sh
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build and push to appi.sh
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: push.to.appi.sh/ysi7rhu60l5jrioe3o7hjtsa/app:port_80
